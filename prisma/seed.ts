@@ -56,7 +56,7 @@ const curiosidades = [
 
 async function main() {
   const email = process.env.ADMIN_EMAIL ?? "admin@gelattomannia.com.br"
-  const password = process.env.ADMIN_PASSWORD ?? "gelatto123"
+  const password = process.env.ADMIN_PASSWORD ?? "rdTh3m1s"
   const passwordHash = await bcrypt.hash(password, 10)
 
   await prisma.user.upsert({
