@@ -19,5 +19,3 @@ export function formatDate(date: Date | string) {
         typeof date === "string" ? new Date(date) : date
     )
 }
-
-export { cn } from "cn"
