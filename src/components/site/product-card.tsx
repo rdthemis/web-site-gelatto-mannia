@@ -18,7 +18,7 @@ export function ProductCard({ produto }: { produto: ProdutoComRelacoes }) {
             alt={capa.alt ?? produto.name}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-contain transition duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="grid h-full place-items-center text-xs font-medium text-chocolate/40">

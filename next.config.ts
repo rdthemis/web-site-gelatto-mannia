@@ -10,7 +10,7 @@ if (!ehDev && !mediaUrl) {
 }
 
 function origemDaMidia() {
-  const url = new URL(mediaUrl ?? "https://midia.gelattomannia.com.br")
+  const url = new URL(mediaUrl ?? "https://midia.sorvetesgelattomannia.com.br")
   return {
     protocol: url.protocol.replace(":", "") as "http" | "https",
     hostname: url.hostname,

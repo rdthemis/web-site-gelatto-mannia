@@ -38,7 +38,7 @@ export default async function ProdutoPage({ params }: Props) {
               fill
               priority
               sizes="(max-width: 768px) 100vw, 45vw"
-              className="object-cover"
+              className="object-contain"
             />
           ) : (
             <div className="grid h-full place-items-center text-sm text-chocolate/40">
@@ -59,7 +59,7 @@ export default async function ProdutoPage({ params }: Props) {
                   alt={imagem.alt ?? produto.name}
                   fill
                   sizes="15vw"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             ))}
