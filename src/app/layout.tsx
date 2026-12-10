@@ -6,6 +6,8 @@ import "./globals.css"
 const baloo = Baloo_2({ subsets: ["latin"], variable: "--font-baloo", weight: ["500", "600", "700", "800"] })
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
+export const dynamic = "force-dynamic"
+
 export const metadata: Metadata = {
   title: {
     default: "Sorvetes Gelatto Mannia | Sorvete artesanal feito com afeto",

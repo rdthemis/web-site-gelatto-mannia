@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
+export const dynamic = "force-dynamic"
+
 export default async function AdminHome() {
   const [produtos, fotos, curiosidades, mensagens, parcerias] = await Promise.all([
     prisma.product.count(),
@@ -17,6 +19,7 @@ export default async function AdminHome() {
     { titulo: "Mensagens de contato", valor: mensagens, href: "/admin/mensagens" },
     { titulo: "Pedidos de parceria", valor: parcerias, href: "/admin/mensagens" },
   ]
+
 
   return (
     <div>
