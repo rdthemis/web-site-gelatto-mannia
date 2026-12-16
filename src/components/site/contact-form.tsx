@@ -25,9 +25,13 @@ export function ContactForm({ tipo = "CONTATO", assuntoPadrao = "" }: Props) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...dados, type: tipo }),
-    })
+    }).catch(() => null)
     setEnviando(false)
 
+    if (!resposta) {
+      toast.error("Sem conexão. Tente novamente.")
+      return
+    }
     if (!resposta.ok) {
       const erro = await resposta.json().catch(() => ({}))
       toast.error(erro.error ?? "Não foi possível enviar. Tente novamente.")
