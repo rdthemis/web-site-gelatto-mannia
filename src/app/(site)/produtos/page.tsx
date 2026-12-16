@@ -1,9 +1,13 @@
 import Link from "next/link"
 import { ProductCard } from "@/components/site/product-card"
+import { SectionHeading } from "@/components/site/section-heading"
+import { Reveal } from "@/components/site/reveal"
 import { getCategorias, getProdutos } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 
 export const metadata = { title: "Sabores" }
+
+const pill = "filter-btn rounded-full px-6 py-2 font-semibold shadow-sm"
 
 export default async function ProdutosPage({
   searchParams,
@@ -14,20 +18,20 @@ export default async function ProdutosPage({
   const [categorias, produtos] = await Promise.all([getCategorias(), getProdutos(categoria)])
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-morango">Catálogo</p>
-      <h1 className="mt-3 font-display text-5xl font-extrabold text-chocolate">Todos os sabores</h1>
-      <p className="mt-4 max-w-xl text-chocolate/70">
-        Potes, picolés, açaí e milkshakes. Escolha uma categoria para filtrar.
-      </p>
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <SectionHeading
+        as="h1"
+        eyebrow="Catálogo"
+        title="Todos os sabores"
+        description="Potes, picolés, açaí e milkshakes. Escolha uma categoria para filtrar."
+        testId="produtos-title"
+      />
 
-      <div className="mt-8 flex flex-wrap gap-2">
+      <div className="mb-12 flex flex-wrap justify-center gap-3" data-testid="category-filters">
         <Link
           href="/produtos"
-          className={cn(
-            "rounded-full px-5 py-2.5 text-sm font-semibold transition",
-            !categoria ? "bg-morango text-white" : "bg-secondary text-chocolate hover:bg-secondary/70"
-          )}
+          data-testid="filter-todos"
+          className={cn(pill, !categoria ? "bg-royal text-white" : "bg-white text-royal hover:bg-dourado/20")}
         >
           Todos
         </Link>
@@ -35,10 +39,8 @@ export default async function ProdutosPage({
           <Link
             key={cat.id}
             href={`/produtos?categoria=${cat.slug}`}
-            className={cn(
-              "rounded-full px-5 py-2.5 text-sm font-semibold transition",
-              categoria === cat.slug ? "bg-morango text-white" : "bg-secondary text-chocolate hover:bg-secondary/70"
-            )}
+            data-testid={`filter-${cat.slug}`}
+            className={cn(pill, categoria === cat.slug ? "bg-royal text-white" : "bg-white text-royal hover:bg-dourado/20")}
           >
             {cat.name}
           </Link>
@@ -46,13 +48,15 @@ export default async function ProdutosPage({
       </div>
 
       {produtos.length === 0 ? (
-        <p className="mt-16 rounded-3xl border border-dashed border-border p-12 text-center text-muted-foreground">
+        <p className="rounded-3xl border-2 border-dashed border-dourado/30 p-12 text-center text-grafite">
           Nenhum produto nesta categoria por enquanto.
         </p>
       ) : (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {produtos.map((produto) => (
-            <ProductCard key={produto.id} produto={produto} />
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" data-testid="products-grid">
+          {produtos.map((produto, i) => (
+            <Reveal key={produto.id} delay={(i % 3) * 100}>
+              <ProductCard produto={produto} />
+            </Reveal>
           ))}
         </div>
       )}
