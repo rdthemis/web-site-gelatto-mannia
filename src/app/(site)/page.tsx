@@ -12,7 +12,7 @@ import { mediaUrl } from "@/lib/media"
 
 const diferenciais = [
   { icon: Leaf, titulo: "Ingredientes selecionados", texto: "Fruta de estação e leite de produtor local.", cor: "bg-dourado/20 text-dourado" },
-  { icon: HandHeart, titulo: "Produção artesanal", texto: "Fornadas pequenas, feitas à mão.", cor: "bg-coral-suave/20 text-coral-suave" },
+.vscode  { icon: HandHeart, titulo: "Produção artesanal", texto: "Fornadas pequenas, feitas à mão.", cor: "bg-coral-suave/20 text-coral-suave" },
   { icon: Snowflake, titulo: "Feito com afeto", texto: "Cada sabor testado até ficar certo.", cor: "bg-royal/10 text-royal" },
 ]
 
