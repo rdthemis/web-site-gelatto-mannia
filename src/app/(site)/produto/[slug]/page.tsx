@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, IceCream, MessageCircle } from "lucide-react"
 import { getProdutoPorSlug } from "@/lib/queries"
 import { mediaUrl } from "@/lib/media"
+import { whatsappUrl } from "@/lib/loja"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -92,7 +93,7 @@ export default async function ProdutoPage({ params }: Props) {
         )}
 
         <a
-          href="https://wa.me/5500000000000"
+          href={whatsappUrl(`Olá! Tenho interesse no produto ${produto.name}.`)}
           target="_blank"
           rel="noreferrer"
           data-testid="pedir-whatsapp"

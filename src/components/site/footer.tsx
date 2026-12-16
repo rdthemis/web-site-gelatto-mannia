@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Heart, IceCreamBowl, MessageCircle } from "lucide-react"
+import { LOJA, whatsappUrl } from "@/lib/loja"
 
 const navegue = [
   { href: "/produtos", label: "Sabores" },
@@ -42,18 +43,22 @@ export function Footer() {
         <div>
           <p className="font-serif text-lg font-semibold">Onde nos achar</p>
           <p className="mt-4 text-sm text-white/70">
-            Rua das Palmeiras, 248, Centro
+            {LOJA.endereco}
             <br />
-            Seg a Dom, 11h às 22h
+            {LOJA.cidade}
+            <br />
+            {LOJA.horario}
+            <br />
+            <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="transition-colors hover:text-dourado">{LOJA.telefone}</a>
           </p>
           <div className="mt-5 flex gap-3">
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" data-testid="footer-instagram" className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 transition-transform hover:-translate-y-1">
+            <a href={LOJA.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" data-testid="footer-instagram" className="grid size-11 place-items-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 transition-transform hover:-translate-y-1">
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" data-testid="footer-facebook" className="grid size-11 place-items-center rounded-full bg-blue-600 transition-transform hover:-translate-y-1">
+            <a href={LOJA.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" data-testid="footer-facebook" className="grid size-11 place-items-center rounded-full bg-blue-600 transition-transform hover:-translate-y-1">
               <svg viewBox="0 0 24 24" className="size-5" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z" /></svg>
             </a>
-            <a href="https://wa.me/5500000000000" target="_blank" rel="noreferrer" aria-label="WhatsApp" data-testid="footer-whatsapp" className="grid size-11 place-items-center rounded-full bg-green-500 transition-transform hover:-translate-y-1">
+            <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="WhatsApp" data-testid="footer-whatsapp" className="grid size-11 place-items-center rounded-full bg-green-500 transition-transform hover:-translate-y-1">
               <MessageCircle className="size-5" />
             </a>
           </div>

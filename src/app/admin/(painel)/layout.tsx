@@ -30,6 +30,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link
               key={item.href}
               href={item.href}
+              data-testid={`admin-nav-${item.href.split("/").pop()}`}
               className="block rounded-xl px-3 py-2 text-sm font-medium text-chocolate/80 transition hover:bg-secondary"
             >
               {item.label}
@@ -42,7 +43,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </aside>
 
-      <div className="flex-1 p-6 md:p-10">{children}</div>
+      <div className="flex-1">
+        <div className="flex items-center gap-2 overflow-x-auto border-b bg-card px-4 py-3 md:hidden">
+          {menu.map((item) => (
+            <Link key={item.href} href={item.href} className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-chocolate/80 hover:bg-secondary">
+              {item.label}
+            </Link>
+          ))}
+          <div className="ml-auto shrink-0"><LogoutButton /></div>
+        </div>
+        <div className="p-6 md:p-10">{children}</div>
+      </div>
     </div>
   )
 }

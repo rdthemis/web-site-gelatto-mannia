@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { ArrowUp, MessageCircle } from "lucide-react"
+import { whatsappUrl } from "@/lib/loja"
 
-const mensagem = encodeURIComponent("Olá! Vim pelo site e gostaria de mais informações sobre os sorvetes.")
 
 export function FloatingButtons() {
   const [mostrarTopo, setMostrarTopo] = useState(false)
@@ -17,7 +17,7 @@ export function FloatingButtons() {
   return (
     <>
       <a
-        href={`https://wa.me/5500000000000?text=${mensagem}`}
+        href={whatsappUrl("Olá! Vim pelo site e gostaria de mais informações sobre os sorvetes.")}
         target="_blank"
         rel="noreferrer"
         aria-label="Fale conosco pelo WhatsApp"

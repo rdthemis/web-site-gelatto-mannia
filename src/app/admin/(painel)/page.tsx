@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
@@ -28,7 +29,8 @@ export default async function AdminHome() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => (
-          <Card key={card.titulo} className="rounded-2xl">
+          <Link key={card.titulo} href={card.href} data-testid={`admin-card-${card.href.split("/").pop()}`} className="block transition hover:-translate-y-0.5">
+          <Card className="h-full rounded-2xl transition hover:shadow-md">
             <CardHeader>
               <CardTitle className="text-sm font-medium text-muted-foreground">{card.titulo}</CardTitle>
             </CardHeader>
@@ -36,6 +38,7 @@ export default async function AdminHome() {
               <p className="font-display text-3xl font-bold">{card.valor}</p>
             </CardContent>
           </Card>
+          </Link>
         ))}
       </div>
     </div>

@@ -17,7 +17,10 @@ Upgrade visual do site em produção (Next.js 16 + Prisma/Postgres + S3) sem mex
 - Rodapé azul royal, botão flutuante do WhatsApp e voltar ao topo
 - Nenhuma API, schema ou regra alterada
 
+## Implementado (16/12/2026 - parte 2)
+- Contatos reais centralizados em src/lib/loja.ts: WhatsApp 5544998264006 / (44) 99826-4006, Rua Caraíba, 126, Centro, Corumbataí do Sul - PR, link do Google Maps
+- Painel admin: páginas movidas para src/app/admin/(painel)/ com layout (menu lateral, menu mobile, botão Sair); cards da visão geral viraram links
+
 ## Backlog
-- Número real do WhatsApp/telefone, endereço e redes sociais (hoje são placeholders do projeto original)
-- Painel admin: navegação entre telas e botão Sair (layout do admin não está ligado às páginas)
+- Links reais do Instagram/Facebook (editar LOJA em src/lib/loja.ts)
 - Permissões do EDITOR no admin
