@@ -28,3 +28,4 @@ Upgrade visual do site em produção (Next.js 16 + Prisma/Postgres + S3) sem mex
 ## Implementado (16/12/2026 - parte 3)
 - Galeria em tela cheia (src/components/site/gallery-lightbox.tsx): toque/clique abre a foto, setas, teclado (← → Esc), deslizar no celular, contador e legenda
 - Galeria na home: faixa com as 8 fotos mais recentes (rolagem lateral), abre o mesmo visualizador em tela cheia; link "Ver galeria completa"
+- Fotos nos produtos: foto principal com botão "Ampliar", miniaturas trocam a foto principal, tela cheia com o mesmo visualizador (src/components/site/photo-viewer.tsx compartilhado com a galeria)

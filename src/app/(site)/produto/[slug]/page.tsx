@@ -1,7 +1,7 @@
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, IceCream, MessageCircle } from "lucide-react"
+import { ArrowLeft, MessageCircle } from "lucide-react"
+import { ProductPhotos } from "@/components/site/product-photos"
 import { getProdutoPorSlug } from "@/lib/queries"
 import { mediaUrl } from "@/lib/media"
 import { whatsappUrl } from "@/lib/loja"
@@ -33,38 +33,14 @@ export default async function ProdutoPage({ params }: Props) {
     <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:gap-20 lg:px-8 lg:py-20">
       <div className="relative space-y-4">
         <div className="pointer-events-none absolute -left-6 -top-6 size-32 rounded-full bg-dourado opacity-20 blur-2xl" />
-        <div className="relative aspect-square overflow-hidden rounded-3xl bg-white shadow-2xl">
-          {produto.images[0] ? (
-            <Image
-              src={mediaUrl(produto.images[0].key, "hero")}
-              alt={produto.images[0].alt ?? produto.name}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 45vw"
-              className="object-contain"
-            />
-          ) : (
-            <div className="grid h-full place-items-center bg-gradient-to-br from-dourado/15 to-coral-suave/15">
-              <IceCream className="size-14 text-royal/40" />
-            </div>
-          )}
-        </div>
-
-        {produto.images.length > 1 && (
-          <div className="grid grid-cols-3 gap-3">
-            {produto.images.slice(1, 4).map((imagem) => (
-              <div key={imagem.id} className="relative aspect-square overflow-hidden rounded-2xl bg-white shadow-md">
-                <Image
-                  src={mediaUrl(imagem.key, "thumb")}
-                  alt={imagem.alt ?? produto.name}
-                  fill
-                  sizes="15vw"
-                  className="object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        )}
+        <ProductPhotos
+          fotos={produto.images.map((imagem) => ({
+            id: imagem.id,
+            thumb: mediaUrl(imagem.key, "thumb"),
+            full: mediaUrl(imagem.key, "hero"),
+            alt: imagem.alt ?? produto.name,
+          }))}
+        />
       </div>
 
       <div className="md:pt-6">
