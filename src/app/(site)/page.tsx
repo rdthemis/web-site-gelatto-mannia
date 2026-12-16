@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/site/product-card"
 import { Reveal } from "@/components/site/reveal"
 import { SectionHeading } from "@/components/site/section-heading"
 import { CuriosityItem } from "@/components/site/curiosity-item"
+import { GalleryLightbox } from "@/components/site/gallery-lightbox"
 import { getCuriosidades, getGaleria, getProdutos } from "@/lib/queries"
 import { mediaUrl } from "@/lib/media"
 
@@ -24,6 +25,17 @@ export default async function HomePage() {
 
   const destaques = produtos.slice(0, 6)
   const fotos = galeria.slice(0, 4)
+  const recentes = [...galeria]
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    .slice(0, 8)
+    .map((item) => ({
+      id: item.id,
+      thumb: mediaUrl(item.key, "card"),
+      full: mediaUrl(item.key, "hero"),
+      alt: item.alt,
+      caption: item.caption,
+      tall: false,
+    }))
 
   return (
     <>
@@ -112,8 +124,32 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {recentes.length > 0 && (
+        <section className="bg-creme-base py-20 lg:py-28" data-testid="home-gallery-section">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHeading
+                align="left"
+                eyebrow="Galeria"
+                title="Momentos doces"
+                description="As fotos mais recentes da nossa sorveteria. Toque em uma para ver em tela cheia."
+                testId="home-gallery-title"
+              />
+              <Link
+                href="/galeria"
+                data-testid="home-gallery-ver-todas"
+                className="-mt-6 mb-10 inline-flex items-center gap-2 rounded-full border-2 border-royal px-6 sm:mt-0 sm:mb-12 py-2.5 font-bold text-royal transition-colors hover:bg-royal hover:text-white"
+              >
+                Ver galeria completa <ArrowRight className="size-4" />
+              </Link>
+            </Reveal>
+            <GalleryLightbox fotos={recentes} strip />
+          </div>
+        </section>
+      )}
+
       {curiosidades.length > 0 && (
-        <section className="bg-creme-base py-20 lg:py-28">
+        <section className="bg-white py-20 lg:py-28">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <Reveal>
               <SectionHeading

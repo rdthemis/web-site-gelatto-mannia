@@ -8,7 +8,9 @@ import { cn } from "@/lib/utils"
 
 type Foto = { id: string; thumb: string; full: string; alt: string; caption: string | null; tall: boolean }
 
-export function GalleryLightbox({ fotos }: { fotos: Foto[] }) {
+export type { Foto }
+
+export function GalleryLightbox({ fotos, strip = false }: { fotos: Foto[]; strip?: boolean }) {
   const [aberta, setAberta] = useState<number | null>(null)
   const toqueX = useRef<number | null>(null)
   const total = fotos.length
@@ -38,14 +40,21 @@ export function GalleryLightbox({ fotos }: { fotos: Foto[] }) {
 
   return (
     <>
-      <div className="grid auto-rows-[240px] grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4" data-testid="gallery-grid">
+      <div
+        className={
+          strip
+            ? "-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:scroll-px-6 lg:scroll-px-8 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+            : "grid auto-rows-[240px] grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4"
+        }
+        data-testid={strip ? "home-gallery-strip" : "gallery-grid"}
+      >
         {fotos.map((item, i) => (
-          <Reveal key={item.id} delay={(i % 4) * 80} className={cn(item.tall && "row-span-2")}>
+          <Reveal key={item.id} delay={(i % 4) * 80} className={cn(strip ? "h-72 w-60 shrink-0 snap-start sm:h-80 sm:w-72" : item.tall && "row-span-2")}>
             <button
               type="button"
               onClick={() => setAberta(i)}
               aria-label={`Abrir foto: ${item.alt}`}
-              data-testid={`gallery-item-${i}`}
+              data-testid={`${strip ? "home-gallery" : "gallery"}-item-${i}`}
               className="group relative block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-white shadow-lg"
             >
               <Image
